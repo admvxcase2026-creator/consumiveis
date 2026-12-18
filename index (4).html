@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Consumíveis · Envios · VX Case</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root{
+    --bg:#0a0b0d;
+    --bg-grad:radial-gradient(circle at 20% -10%, #0f1c30 0%, #0a0b0d 45%);
+    --panel:#131518; --panel2:#191b1f; --border:#262930;
+    --text:#eef0f4; --muted:#8d8f99;
+    --accent:#4f8cff; --accent-grad:linear-gradient(135deg,#4f8cff 0%,#1f5ce0 100%);
+    --ok:#38e2a8; --repor:#e8c14f; --urgente:#ff9f43; --critico:#ff6b6f;
+    --shadow:0 8px 30px rgba(0,0,0,.4);
+    --btn:#2b66e8;--danger:#ff8a8d;--chip:rgba(79,140,255,.16);--hover:#1b2233;--link:#7aa8ff;
+    --up:#38e2a8; --down:#ff8a8d;
+  }
+  body.light{
+    --bg:#f4f6fa; --bg-grad:radial-gradient(circle at 20% -10%, #e3ecff 0%, #f4f6fa 45%);
+    --panel:#ffffff; --panel2:#f5f7fb; --border:#e1e5ee;
+    --text:#191b1f; --muted:#6c6e78;
+    --accent:#2b5ce0; --accent-grad:linear-gradient(135deg,#2b5ce0 0%,#123f9e 100%);
+    --shadow:0 8px 24px rgba(20,20,40,.08);
+    --btn:#2b5ce0;--danger:#c62b30;--chip:rgba(43,92,224,.10);--hover:#eef3ff;--link:#2b5ce0;
+    --up:#16803c; --down:#c62b30;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg-grad),var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;padding:24px 24px 24px 88px;min-height:100vh;}
+  h1,h2,h3,.brand,button{font-family:'Sora',sans-serif;}
+  .wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:22px;}
+  .topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  .brand{font-size:22px;font-weight:700;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .sub{color:var(--muted);font-size:13px;margin-top:2px;font-family:'Inter',sans-serif;}
+  input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:10px 12px;color:var(--text);font-size:14px;outline:none;font-family:'Inter',sans-serif;}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent);}
+  input[readonly]{opacity:.85;}
+  input.erro{border-color:var(--critico);}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:20px;}
+  .num{text-align:center;}
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;}
+  .empty-msg{color:var(--muted);font-size:13px;text-align:center;padding:16px 0;}
+  .dica{font-size:12.5px;color:var(--muted);line-height:1.5;}
+
+  .seg2{display:inline-flex;padding:3px;border:1px solid var(--border);border-radius:10px;background:var(--panel);}
+  .seg2 button{height:32px;padding:0 16px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:600 13px 'Inter',sans-serif;cursor:pointer;}
+  .seg2 button.on{background:var(--btn);color:#fff;font-weight:700;}
+
+  .adm-title{font:700 17px 'Sora',sans-serif;margin:0;}
+  .adm-h2{margin:0;font:700 16px 'Sora',sans-serif;}
+  .adm-sub{margin-top:4px;font-size:13px;color:var(--muted);}
+  .adm-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+  .adm-kpis{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;}
+  .adm-kpi{flex:1 1 200px;background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:14px 18px;}
+  .adm-kpi b{display:block;font:700 24px 'Sora',sans-serif;}
+  .adm-kpi span{display:block;margin-top:2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--muted);}
+  .adm-cols{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;}
+  .adm-main{flex:999 1 640px;min-width:0;}
+  .adm-side{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px;}
+  .adm-box{background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:18px;}
+  .adm-busca{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);width:280px;max-width:100%;color:var(--muted);}
+  .adm-busca input{flex:1;min-width:0;border:0;background:transparent;padding:0;height:auto;font-size:13.5px;}
+  .adm-tw{overflow-x:auto;border:1px solid var(--border);border-radius:12px;}
+  .adm-tb{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;}
+  .adm-tb th{padding:0 12px;height:40px;text-align:center;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--panel2);border-bottom:1px solid var(--border);font-weight:700;white-space:nowrap;}
+  .adm-tb td{padding:0 12px;height:54px;border-bottom:1px solid var(--border);text-align:center;}
+  .adm-tb th.l,.adm-tb td.l{text-align:left;}
+  .adm-tb tbody tr:last-child td{border-bottom:0;}
+  .adm-tb tbody tr:hover td{background:var(--hover);}
+  .adm-tb .cod{color:var(--muted);font-variant-numeric:tabular-nums;}
+  .adm-tb .nm{font-weight:600;}
+  .adm-chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;background:var(--chip);color:var(--link);font-weight:700;font-size:12px;white-space:nowrap;}
+  .adm-ac{display:flex;gap:8px;justify-content:center;}
+  .adm-b{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font:600 12.5px 'Inter',sans-serif;cursor:pointer;}
+  .adm-b.del{color:var(--danger);}
+  .adm-b:hover{border-color:var(--accent);}
+  .adm-form{display:flex;flex-direction:column;gap:20px;}
+  .adm-grp{display:flex;flex-direction:column;gap:14px;}
+  .adm-grp.box{padding:16px;border:1px dashed var(--border);border-radius:12px;background:var(--panel2);}
+  .adm-gt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--link);}
+  .adm-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .adm-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  .adm-f{display:flex;flex-direction:column;gap:6px;min-width:0;}
+  .adm-f.s2{grid-column:span 2;}
+  .adm-f label,.fld label{display:block;margin:0;font-size:12px;font-weight:700;color:var(--text);}
+  .adm-f input{width:100%;min-width:0;height:42px;}
+  .adm-f small{font-size:12px;line-height:1.4;color:var(--muted);}
+  .adm-note{font-size:12.5px;line-height:1.5;color:var(--muted);}
+  .adm-add{height:46px;border:0;border-radius:10px;background:var(--btn);color:#fff;font:700 14px 'Sora',sans-serif;cursor:pointer;padding:0 22px;}
+  .adm-add:hover{filter:brightness(1.08);}
+  .adm-add:disabled{opacity:.6;cursor:default;}
+  .adm-cancel{height:38px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--muted);font:600 13px 'Inter',sans-serif;cursor:pointer;}
+  .adm-ex{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:13px;}
+  .adm-ex div{display:flex;justify-content:space-between;padding:9px 12px;}
+  .adm-ex div+div{border-top:1px solid var(--border);}
+  .adm-ex div:nth-child(odd){background:var(--panel2);}
+  .adm-ex span{color:var(--muted);}.adm-ex b{font-variant-numeric:tabular-nums;}
+
+  /* envio */
+  .env-grid{display:grid;grid-template-columns:110px minmax(240px,1fr) 150px 160px 200px;gap:14px;margin:16px 0;}
+  .fld{display:flex;flex-direction:column;gap:6px;min-width:0;}
+  .fld input{height:42px;}
+  .fld input.c{text-align:center;}
+  .env-ult{border:1px solid var(--border);background:var(--panel2);border-radius:12px;padding:14px 16px;margin-bottom:16px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;}
+  .env-ult .t{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--link);}
+  .env-ult .linha{display:flex;gap:6px 22px;flex-wrap:wrap;}
+  .env-ult .linha span{color:var(--muted);}
+  .env-ult .linha b{font-variant-numeric:tabular-nums;}
+  .up{color:var(--up);font-weight:700;} .down{color:var(--down);font-weight:700;} .flat{color:var(--muted);font-weight:700;}
+  .env-input{width:92px;text-align:center;padding:7px 8px;height:36px;font-weight:700;}
+  .env-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;}
+  .env-tot{font-size:13.5px;color:var(--muted);}
+  .env-tot b{color:var(--text);}
+  .hist-det td{height:auto !important;padding:12px 16px !important;text-align:left !important;background:var(--panel2);}
+  .hist-det table{width:100%;font-size:13px;border-collapse:collapse;}
+  .hist-det th,.hist-det td{padding:6px 10px !important;height:auto !important;border-bottom:1px solid var(--border);text-align:center !important;background:transparent !important;}
+  .hist-det th.l,.hist-det td.l{text-align:left !important;}
+  details.sec{background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);}
+  details.sec>summary{cursor:pointer;list-style:none;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 16px 'Sora',sans-serif;}
+  details.sec>summary::-webkit-details-marker{display:none;}
+  details.sec>summary small{font:500 13px 'Inter',sans-serif;color:var(--muted);}
+  details.sec>summary::after{content:'▾';color:var(--muted);margin-left:auto;transition:transform .15s;}
+  details.sec[open]>summary::after{transform:rotate(180deg);}
+  details.sec>.sec-body{padding:0 20px 20px;}
+  /* menu lateral: fica recolhido no canto e abre ao passar o mouse */
+  .side{position:fixed;top:0;left:0;bottom:0;width:60px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;gap:6px;padding:14px 8px;overflow:hidden;white-space:nowrap;z-index:40;transition:width .18s ease,box-shadow .18s ease;}
+  .side:hover,.side:focus-within{width:250px;box-shadow:var(--shadow);}
+  .side .logo{display:flex;align-items:center;gap:12px;height:44px;padding:0 10px;margin-bottom:10px;}
+  .side .logo .ic{font-size:20px;width:22px;text-align:center;flex:0 0 22px;}
+  .side .logo b{font:700 15px 'Sora',sans-serif;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .side .nv{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:600 14px 'Inter',sans-serif;cursor:pointer;text-align:left;width:100%;}
+  .side .nv svg{flex:0 0 20px;}
+  .side .nv .tx{flex:1;opacity:0;transition:opacity .12s;}
+  .side .nv .ct{font:600 12px 'Inter',sans-serif;opacity:0;color:var(--muted);transition:opacity .12s;}
+  .side:hover .nv .tx,.side:focus-within .nv .tx,.side:hover .nv .ct,.side:focus-within .nv .ct{opacity:1;}
+  .side .nv:hover{background:var(--hover);color:var(--text);}
+  .side .nv.on{background:var(--btn);color:#fff;}
+  .side .nv.on .ct{color:#fff;}
+  .side .gap{flex:1;}
+  .bloq{max-width:480px;margin:80px auto;text-align:center;}
+  #toast{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:8px;z-index:60;}
+  #toast div{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;box-shadow:var(--shadow);max-width:380px;font-size:14px;}
+  #toast div.er{border-left-color:var(--critico);} #toast div.ok{border-left-color:var(--ok);}
+  @media (max-width:900px){ .env-grid{grid-template-columns:1fr 1fr;} .adm-g3{grid-template-columns:1fr;} .adm-f.s2{grid-column:auto;} body{padding:14px 14px 14px 72px;} }
+</style>
+</head>
+<body>
+
+<nav class="side" id="side" style="display:none;" aria-label="Menu principal">
+  <div class="logo"><span class="ic">📦</span><b>Consumíveis</b></div>
+  <button type="button" class="nv" id="nv_envio" onclick="irPara('envio')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg><span class="tx">Novo envio</span></button>
+  <button type="button" class="nv" id="nv_hist" onclick="irPara('hist')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="tx">Histórico de envios</span></button>
+  <button type="button" class="nv" id="nv_produtos" onclick="irPara('produtos')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span class="tx">Produtos</span><span class="ct" id="sumProd"></span></button>
+  <button type="button" class="nv" id="nv_pontos" onclick="irPara('pontos')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="tx">Pontos de venda</span><span class="ct" id="sumPontos"></span></button>
+  <div class="gap"></div>
+  <button type="button" class="nv" onclick="alternarTema()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="tx" id="temaTx">Tema claro</span></button>
+</nav>
+
+<div class="wrap" id="app" style="display:none;">
+  <section class="card" id="secEnvio"></section>
+  <section class="card" id="secHist" style="display:none;"></section>
+  <section class="card" id="secProdutos" style="display:none;"></section>
+  <section class="card" id="secPontos" style="display:none;"></section>
+</div>
+
+<div class="bloq" id="bloq" style="display:none;">
+  <h2>Página de uso interno</h2>
+  <p style="color:var(--muted);">Os pontos de venda não precisam mais preencher nada aqui. Os envios agora são calculados e registrados pela equipe.</p>
+</div>
+<div id="toast" aria-live="polite"></div>
+
+<script>
+const SUPABASE_URL = 'https://fevhyllvfhvzzfhwyjuk.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZldmh5bGx2Zmh2enpmaHd5anVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg4NzEyMTcsImV4cCI6MjA5NDQ0NzIxN30.GJRgEKW1bVWX1957_bKCTO6aVmR_rXWRCmo9-ZJDPiE';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const TZ = 'America/Bahia';
+
+let produtosCache = [];
+let destinosCache = [];
+let historicoCache = [];
+let configCache = { dias_analisados: 15, dias_cobertura_desejada: 15, estoque_seguranca_pct: 20 };
+let destAtual = null;      // { filial, nome } do ponto escolhido
+let ultimoEnvio = null;    // último envio registrado para o ponto escolhido
+let manual = {};           // quantidades digitadas à mão (código -> texto)
+let seqUltimo = 0;
+
+/* ================= UTILIDADES ================= */
+const $ = id => document.getElementById(id);
+const escH = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtNum = n => String(n).replace('.', ',');
+const n0 = v => Number(v || 0).toLocaleString('pt-BR');
+const isoHoje = () => new Date().toLocaleDateString('en-CA', { timeZone: TZ });
+const dataBR = iso => { const p = String(iso || '').slice(0,10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; };
+const normT = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+function sinal(n){ return (n > 0 ? '+' : n < 0 ? '−' : '') + n0(Math.abs(n)); }
+function pctTxt(p){ return (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p).toFixed(1).replace('.', ',') + '%'; }
+function cls(n){ return n > 0 ? 'up' : n < 0 ? 'down' : 'flat'; }
+function toast(t, tipo){ const d = document.createElement('div'); d.className = tipo || ''; d.textContent = t; $('toast').appendChild(d); setTimeout(() => d.remove(), tipo === 'er' ? 9000 : 4500); }
+
+/* ================= TEMA ================= */
+function setTema(light){
+  document.body.classList.toggle('light', !!light);
+  try{ localStorage.setItem('consumiveis_theme', light ? 'light' : 'dark'); }catch(e){}
+  const t = $('temaTx'); if(t) t.textContent = light ? 'Tema escuro' : 'Tema claro';
+}
+function alternarTema(){ setTema(!document.body.classList.contains('light')); }
+
+/* ================= MENU LATERAL ================= */
+const VIEWS = { envio: 'secEnvio', hist: 'secHist', produtos: 'secProdutos', pontos: 'secPontos' };
+function irPara(v){
+  if(!VIEWS[v]) v = 'envio';
+  Object.keys(VIEWS).forEach(k => {
+    $(VIEWS[k]).style.display = k === v ? 'block' : 'none';
+    const b = $('nv_' + k); if(b) b.classList.toggle('on', k === v);
+  });
+  try{ history.replaceState(null, '', '#' + v); }catch(e){}
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  window.scrollTo(0, 0);
+  if(v === 'envio' && $('fFil')) $('fFil').focus();
+}
+(function(){ try{ if(localStorage.getItem('consumiveis_theme') === 'light') document.body.classList.add('light'); }catch(e){} })();
+
+/* ================= CARGA ================= */
+async function carregarTudo(){
+  const [p, c, d] = await Promise.all([
+    sb.from('consumiveis_produtos').select('*').order('ordem'),
+    sb.from('consumiveis_config').select('*'),
+    sb.from('consumiveis_destinos').select('filial,nome').order('nome').limit(5000)
+  ]);
+  produtosCache = p.data || [];
+  if(c.data){ c.data.forEach(row => { configCache[row.chave] = Number(row.valor); }); }
+  if(d.error){ toast('Não consegui carregar os pontos de venda: ' + d.error.message + '. Rodou o SQL das tabelas novas?', 'er'); }
+  destinosCache = (d.data || []).map(x => ({ filial: String(x.filial).trim(), nome: x.nome }));
+}
+
+/* ================= CÁLCULO (mesma lógica de antes; estoque da loja = 0, é o envio padrão) ================= */
+function calcularLinha(produto, qtdEstoque, totalVendas){
+  const consumoEstimado = totalVendas * produto.ratio_por_venda;
+  const mediaDia = configCache.dias_analisados > 0 ? consumoEstimado / configCache.dias_analisados : 0;
+  const coberturaDesejada = mediaDia * configCache.dias_cobertura_desejada * (1 + configCache.estoque_seguranca_pct / 100);
+  const qtdSugerida = Math.max(0, Math.round(coberturaDesejada - qtdEstoque));
+  return { consumoEstimado, mediaDia, coberturaDesejada, qtdSugerida };
+}
+function formatarLote(produto, qtd){
+  if(!produto.tamanho_lote || produto.tamanho_lote <= 0 || qtd <= 0) return '';
+  const q = Math.ceil(qtd / produto.tamanho_lote);
+  const nome = produto.nome_lote || 'lote';
+  return ` <span style="color:var(--muted);font-size:11px;">(${q} ${q > 1 ? nome + 's' : nome})</span>`;
+}
+
+/* ================= NOVO ENVIO ================= */
+function renderEnvio(){
+  $('secEnvio').innerHTML = `
+    <h2 class="adm-title">Novo envio</h2>
+    <div class="adm-sub">Digite a filial, o número do movimento e as vendas dos últimos ${configCache.dias_analisados} dias. O sistema sugere o envio de cada produto para cobrir os próximos ${configCache.dias_cobertura_desejada} dias; você pode ajustar antes de salvar.</div>
+    <div class="env-grid">
+      <div class="fld"><label for="fFil">Filial</label><input id="fFil" class="c" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+      <div class="fld"><label for="fDest">Destino</label><input id="fDest" readonly placeholder="Aparece ao digitar a filial"></div>
+      <div class="fld"><label for="fMov">Nº do movimento</label><input id="fMov" class="c" inputmode="numeric" maxlength="40" autocomplete="off"></div>
+      <div class="fld"><label for="fData">Data do envio</label><input id="fData" type="date" class="c" value="${isoHoje()}"></div>
+      <div class="fld"><label for="fVendas">Vendas (últimos ${configCache.dias_analisados} dias)</label><input id="fVendas" type="number" min="0" step="1" class="c" placeholder="Ex: 486"></div>
+    </div>
+    <div id="boxUltimo"></div>
+    <div class="adm-tw"><table class="adm-tb">
+      <thead><tr><th style="width:8%">Código</th><th class="l">Produto</th><th>Último envio</th><th>Consumo est.</th><th>Média/dia</th><th>Cobertura</th><th>Sugestão</th><th>Enviar</th><th>Variação</th></tr></thead>
+      <tbody id="tbEnvio"></tbody>
+    </table></div>
+    <div class="env-foot">
+      <div class="env-tot" id="envTot"></div>
+      <button type="button" class="adm-add" id="btSalvarEnvio" onclick="salvarEnvio()">Salvar envio</button>
+    </div>`;
+  renderLinhasEnvio();
+  const fil = $('fFil');
+  fil.oninput = onFilial;
+  fil.onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); onFilial(); if(destAtual) $('fMov').focus(); } };
+  $('fVendas').oninput = recalcEnvio;
+}
+function renderLinhasEnvio(){
+  const tb = $('tbEnvio'); if(!tb) return;
+  if(!produtosCache.length){ tb.innerHTML = `<tr><td colspan="9" class="empty-msg">Nenhum produto cadastrado. Cadastre abaixo, em Produtos.</td></tr>`; return; }
+  tb.innerHTML = produtosCache.map((p, i) => `
+    <tr id="le_${i}">
+      <td class="cod">${escH(p.codigo)}</td>
+      <td class="l nm">${escH(p.produto)}</td>
+      <td data-c="ult">—</td>
+      <td data-c="consumo">–</td>
+      <td data-c="media">–</td>
+      <td data-c="cobertura">–</td>
+      <td data-c="sug">–</td>
+      <td><input class="env-input" type="number" min="0" step="1" data-i="${i}" aria-label="Quantidade a enviar de ${escH(p.produto)}"></td>
+      <td data-c="var">—</td>
+    </tr>`).join('');
+  tb.querySelectorAll('.env-input').forEach(inp => {
+    inp.oninput = () => {
+      const p = produtosCache[+inp.dataset.i];
+      if(inp.value === '') delete manual[p.codigo]; else manual[p.codigo] = inp.value;
+      atualizarTotais();
+    };
+  });
+  recalcEnvio();
+}
+function ultimoQtd(codigo){
+  if(!ultimoEnvio) return null;
+  const it = (ultimoEnvio.itens || []).find(x => String(x.codigo) === String(codigo));
+  return it ? Number(it.enviado) || 0 : 0;
+}
+function recalcEnvio(){
+  const tv = parseFloat($('fVendas') && $('fVendas').value);
+  const tem = !isNaN(tv) && tv > 0;
+  produtosCache.forEach((p, i) => {
+    const tr = $('le_' + i); if(!tr) return;
+    const r = calcularLinha(p, 0, tem ? tv : 0);
+    const u = ultimoQtd(p.codigo);
+    tr.querySelector('[data-c="ult"]').textContent = u == null ? '—' : n0(u);
+    tr.querySelector('[data-c="consumo"]').textContent = tem ? r.consumoEstimado.toFixed(1).replace('.', ',') : '–';
+    tr.querySelector('[data-c="media"]').textContent = tem ? r.mediaDia.toFixed(1).replace('.', ',') : '–';
+    tr.querySelector('[data-c="cobertura"]').textContent = tem ? r.coberturaDesejada.toFixed(0) : '–';
+    tr.querySelector('[data-c="sug"]').innerHTML = tem ? r.qtdSugerida + formatarLote(p, r.qtdSugerida) : '–';
+    tr.querySelector('.env-input').value = (p.codigo in manual) ? manual[p.codigo] : (tem ? String(r.qtdSugerida) : '');
+  });
+  renderBoxUltimo();
+  atualizarTotais();
+}
+function atualizarTotais(){
+  let un = 0, itens = 0;
+  produtosCache.forEach((p, i) => {
+    const tr = $('le_' + i); if(!tr) return;
+    const cur = parseFloat(tr.querySelector('.env-input').value) || 0;
+    if(cur > 0){ un += cur; itens++; }
+    const u = ultimoQtd(p.codigo), cel = tr.querySelector('[data-c="var"]');
+    if(u == null) cel.textContent = '—';
+    else if(u > 0){ const pc = (cur - u) / u * 100; cel.innerHTML = `<span class="${cls(pc)}">${pctTxt(pc)}</span>`; }
+    else cel.textContent = cur > 0 ? 'novo' : '—';
+  });
+  const t = $('envTot'); if(t) t.innerHTML = `<b>${itens}</b> ${itens === 1 ? 'produto' : 'produtos'} · <b>${n0(un)}</b> ${un === 1 ? 'unidade' : 'unidades'} no envio`;
+}
+function renderBoxUltimo(){
+  const b = $('boxUltimo'); if(!b) return;
+  if(!destAtual){ b.innerHTML = ''; return; }
+  if(!ultimoEnvio){ b.innerHTML = `<div class="env-ult"><span class="t">Último envio</span><div>Nenhum envio anterior registrado para este ponto. Este será o primeiro.</div></div>`; return; }
+  const u = ultimoEnvio, itens = u.itens || [];
+  const un = itens.reduce((t, x) => t + (Number(x.enviado) || 0), 0);
+  const tv = parseFloat($('fVendas').value);
+  let comp = '';
+  if(!isNaN(tv)){
+    const d = tv - Number(u.total_vendas);
+    const pc = Number(u.total_vendas) > 0 ? d / Number(u.total_vendas) * 100 : null;
+    comp = `<div class="linha"><span>Agora</span><b>${n0(tv)} vendas</b><span>Variação</span><b class="${cls(d)}">${sinal(d)} vendas${pc == null ? '' : ' (' + pctTxt(pc) + ')'}</b></div>`;
+  }
+  b.innerHTML = `<div class="env-ult"><span class="t">Último envio deste ponto</span>
+    <div class="linha"><span>Data</span><b>${dataBR(u.data_envio)}</b><span>Movimento</span><b>${escH(u.movimento)}</b><span>Vendas informadas</span><b>${n0(u.total_vendas)}</b><span>Enviado</span><b>${itens.length} ${itens.length === 1 ? 'produto' : 'produtos'} · ${n0(un)} un</b></div>${comp}</div>`;
+}
+function onFilial(){
+  const fil = $('fFil'); const v = fil.value.replace(/\D/g, ''); fil.value = v;
+  const d = destinosCache.find(x => x.filial === v);
+  $('fDest').value = d ? d.nome : '';
+  fil.classList.toggle('erro', !!v && !d);
+  const mudou = (destAtual && destAtual.filial) !== (d && d.filial);
+  destAtual = d || null;
+  if(!mudou) return;
+  manual = {}; ultimoEnvio = null;
+  renderBoxUltimo(); recalcEnvio();
+  if(d) carregarUltimo(d.filial);
+}
+async function carregarUltimo(filial){
+  const seq = ++seqUltimo;
+  const { data, error } = await sb.from('consumiveis_envios').select('*').eq('filial', filial)
+    .order('data_envio', { ascending: false }).order('criado_em', { ascending: false }).limit(1);
+  if(seq !== seqUltimo) return;
+  if(error){ toast('Não consegui buscar o último envio: ' + error.message, 'er'); return; }
+  ultimoEnvio = data && data.length ? data[0] : null;
+  recalcEnvio();
+}
+async function salvarEnvio(){
+  const erros = [];
+  if(!destAtual) erros.push('Informe uma filial válida (a que aparece na lista de pontos de venda).');
+  const mov = $('fMov').value.trim();
+  if(!mov) erros.push('Informe o número do movimento.');
+  const data = $('fData').value;
+  if(!data) erros.push('Informe a data do envio.');
+  const tv = parseFloat($('fVendas').value);
+  if(isNaN(tv) || tv < 0) erros.push('Informe as vendas dos últimos ' + configCache.dias_analisados + ' dias.');
+  const itens = [];
+  produtosCache.forEach((p, i) => {
+    const tr = $('le_' + i); if(!tr) return;
+    const enviado = parseInt(tr.querySelector('.env-input').value, 10) || 0;
+    const r = calcularLinha(p, 0, isNaN(tv) ? 0 : tv);
+    if(enviado > 0) itens.push({ codigo: String(p.codigo), produto: p.produto, sugerido: r.qtdSugerida, enviado });
+  });
+  if(!itens.length) erros.push('Nenhum produto com quantidade a enviar.');
+  if(erros.length){ alert('Confira antes de salvar:\n\n• ' + erros.join('\n• ')); return; }
+
+  const bt = $('btSalvarEnvio'); bt.disabled = true; const txt = bt.textContent; bt.textContent = 'Salvando…';
+  try{
+    const { data: dup } = await sb.from('consumiveis_envios').select('destino,data_envio').eq('movimento', mov).limit(3);
+    if(dup && dup.length && !confirm('O movimento ' + mov + ' já foi lançado (' + dup.map(x => x.destino + ' em ' + dataBR(x.data_envio)).join('; ') + '). Salvar mesmo assim?')) return;
+    const { error } = await sb.from('consumiveis_envios').insert({
+      filial: destAtual.filial, destino: destAtual.nome, movimento: mov, data_envio: data, total_vendas: tv, itens
+    });
+    if(error) throw error;
+    toast('Envio de ' + destAtual.nome + ' salvo (movimento ' + mov + ').', 'ok');
+    ['fFil','fDest','fMov','fVendas'].forEach(id => { $(id).value = ''; });
+    $('fData').value = isoHoje();
+    destAtual = null; ultimoEnvio = null; manual = {}; seqUltimo++;
+    recalcEnvio();
+    await carregarHistorico();
+    $('fFil').focus();
+  }catch(e){
+    console.error(e); toast('Não consegui salvar: ' + (e.message || e), 'er');
+  }finally{ bt.disabled = false; bt.textContent = txt; }
+}
+
+/* ================= HISTÓRICO ================= */
+let _histBusca = '';
+function renderHistoricoBase(){
+  $('secHist').innerHTML = `
+    <div class="adm-bar">
+      <div><h2 class="adm-title">Histórico de envios</h2><div class="adm-sub" id="histSub">Carregando…</div></div>
+      <label class="adm-busca"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="histBusca" placeholder="Filial, destino ou movimento" aria-label="Buscar no histórico"></label>
+    </div>
+    <div class="adm-tw"><table class="adm-tb">
+      <thead><tr><th>Data</th><th class="l">Filial · Destino</th><th>Movimento</th><th>Vendas</th><th>Vs. envio anterior</th><th>Itens</th><th>Ações</th></tr></thead>
+      <tbody id="histLista"></tbody>
+    </table></div>`;
+  let t; $('histBusca').oninput = e => { clearTimeout(t); t = setTimeout(() => { _histBusca = e.target.value; renderHistorico(); }, 200); };
+}
+async function carregarHistorico(){
+  const { data, error } = await sb.from('consumiveis_envios').select('*')
+    .order('data_envio', { ascending: false }).order('criado_em', { ascending: false }).limit(500);
+  if(error){ $('histLista').innerHTML = `<tr><td colspan="7" class="empty-msg">Erro ao carregar: ${escH(error.message)}</td></tr>`; return; }
+  historicoCache = data || [];
+  renderHistorico();
+}
+function renderHistorico(){
+  const tb = $('histLista'); if(!tb) return;
+  const q = normT(_histBusca);
+  const lista = historicoCache.filter(s => !q || normT(s.filial + ' ' + s.destino + ' ' + s.movimento).includes(q));
+  $('histSub').textContent = historicoCache.length ? `${lista.length} de ${historicoCache.length} ${historicoCache.length === 1 ? 'envio' : 'envios'}. Clique em Ver para abrir os itens.` : 'Nenhum envio registrado ainda.';
+  if(!lista.length){ tb.innerHTML = `<tr><td colspan="7" class="empty-msg">${historicoCache.length ? 'Nada encontrado nessa busca.' : 'Os envios salvos aparecem aqui.'}</td></tr>`; return; }
+  tb.innerHTML = lista.map(s => {
+    const idx = historicoCache.indexOf(s);
+    const ant = historicoCache.slice(idx + 1).find(x => x.filial === s.filial);
+    let vs = '—';
+    if(ant){
+      const d = Number(s.total_vendas) - Number(ant.total_vendas), pc = Number(ant.total_vendas) > 0 ? d / Number(ant.total_vendas) * 100 : null;
+      vs = `<span class="${cls(d)}">${sinal(d)}${pc == null ? '' : ' (' + pctTxt(pc) + ')'}</span><div class="adm-note" style="font-size:11.5px">era ${n0(ant.total_vendas)} em ${dataBR(ant.data_envio)}</div>`;
+    }
+    const un = (s.itens || []).reduce((t, x) => t + (Number(x.enviado) || 0), 0);
+    return `<tr>
+      <td>${dataBR(s.data_envio)}</td>
+      <td class="l nm"><span class="cod" style="margin-right:6px;font-weight:400">${escH(s.filial)}</span>${escH(s.destino)}</td>
+      <td>${escH(s.movimento)}</td>
+      <td>${n0(s.total_vendas)}</td>
+      <td>${vs}</td>
+      <td>${(s.itens || []).length} · ${n0(un)} un</td>
+      <td><div class="adm-ac"><button type="button" class="adm-b" onclick="verItens(${s.id})">Ver</button><button type="button" class="adm-b del" onclick="excluirEnvio(${s.id})">Excluir</button></div></td>
+    </tr>
+    <tr class="hist-det" id="det_${s.id}" style="display:none"><td colspan="7">
+      <table><thead><tr><th class="l">Código</th><th class="l">Produto</th><th>Sugerido</th><th>Enviado</th></tr></thead><tbody>
+      ${(s.itens || []).map(x => `<tr><td class="l">${escH(x.codigo)}</td><td class="l">${escH(x.produto)}</td><td>${n0(x.sugerido)}</td><td><b>${n0(x.enviado)}</b></td></tr>`).join('')}
+      </tbody></table></td></tr>`;
+  }).join('');
+}
+function verItens(id){ const r = $('det_' + id); if(r) r.style.display = r.style.display === 'none' ? 'table-row' : 'none'; }
+async function excluirEnvio(id){
+  const s = historicoCache.find(x => x.id === id); if(!s) return;
+  if(!confirm('Excluir o envio de ' + s.destino + ' (movimento ' + s.movimento + ', ' + dataBR(s.data_envio) + ')?')) return;
+  const { error } = await sb.from('consumiveis_envios').delete().eq('id', id);
+  if(error){ toast('Não consegui excluir: ' + error.message, 'er'); return; }
+  toast('Envio excluído.', 'ok');
+  await carregarHistorico();
+  if(destAtual) carregarUltimo(destAtual.filial);
+}
+
+/* ================= PRODUTOS (cadastro) ================= */
+let _admEdit = null;
+let _admBusca = '';
+function admCampo(lbl, id, ph, dica, cls, tipo, extra){
+  return `<div class="adm-f ${cls||''}"><label for="${id}">${lbl}</label><input id="${id}" ${tipo?'type="'+tipo+'" step="any" min="0" inputmode="decimal"':''} placeholder="${ph}" ${extra||''}><small>${dica}</small></div>`;
+}
+function renderProdutos(){
+  $('secProdutos').innerHTML = `
+    <h2 class="adm-title">Produtos</h2>
+    <div class="adm-sub" style="margin:4px 0 16px">Cadastre os consumíveis e como cada um é consumido. As alterações valem na hora para os cálculos de envio.</div>
+    <div class="adm-kpis">
+      <div class="adm-kpi"><b id="admKpiProd">0</b><span>Produtos cadastrados</span></div>
+      <div class="adm-kpi"><b>${configCache.dias_analisados} dias</b><span>Vendas analisadas</span></div>
+      <div class="adm-kpi"><b>${configCache.dias_cobertura_desejada} dias</b><span>Cobertura desejada</span></div>
+      <div class="adm-kpi"><b>${configCache.estoque_seguranca_pct}%</b><span>Estoque de segurança</span></div>
+    </div>
+    <div class="adm-cols">
+      <section class="adm-main">
+        <div class="adm-bar">
+          <h2 class="adm-h2">Produtos cadastrados</h2>
+          <label class="adm-busca"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="admBusca" placeholder="Buscar por código ou nome" aria-label="Buscar por código ou nome" oninput="_admBusca=this.value;renderListaAdmin()"></label>
+        </div>
+        <div class="adm-tw"><table class="adm-tb">
+          <thead><tr><th style="width:10%">Código</th><th class="l" style="width:34%">Produto</th><th style="width:14%">Consumo</th><th style="width:14%">Tamanho do lote</th><th style="width:12%">Nome do lote</th><th style="width:16%">Ações</th></tr></thead>
+          <tbody id="admLista"></tbody>
+        </table></div>
+      </section>
+      <aside class="adm-side">
+        <section class="adm-box adm-form">
+          <div><h2 class="adm-h2" id="admFormTitulo">Novo produto</h2><div class="adm-sub" id="admFormSub">Preencha os dados e clique em adicionar.</div></div>
+          <div class="adm-grp">
+            <div class="adm-gt">1 · Produto</div>
+            <div class="adm-g3">
+              ${admCampo('Código','novoProdCod','1943','Código interno')}
+              ${admCampo('Nome do produto','novoProdNome','Folheto Garantia','Como aparece na lista','s2')}
+            </div>
+          </div>
+          <div class="adm-grp">
+            <div class="adm-gt">2 · Consumo</div>
+            ${admCampo('Consumo por venda','novoProdRatio','1','1 = um por venda · 0,3 = um a cada 3 vendas · 4 = quatro por venda','','number')}
+          </div>
+          <div class="adm-grp box">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="adm-gt">3 · Pacote de compra</span><span class="adm-note">opcional</span></div>
+            <div class="adm-note">Só preencha se o produto vem em pacote. A sugestão passa a mostrar quantos pacotes enviar.</div>
+            <div class="adm-g2">
+              ${admCampo('Unidades por pacote','novoProdLote','300','Ex: 300 folhetos','','number')}
+              ${admCampo('Nome do pacote','novoProdNomeLote','lote','Ex: lote ou resma')}
+            </div>
+          </div>
+          <button type="button" class="adm-add" id="admBtnAdd" onclick="addProdutoConsumivel()">Adicionar produto</button>
+          <button type="button" class="adm-cancel" id="admBtnCancel" style="display:none;" onclick="limparFormProduto()">Cancelar edição</button>
+        </section>
+        <section class="adm-box" style="display:flex;flex-direction:column;gap:12px;">
+          <h2 class="adm-h2">Exemplo de cálculo</h2>
+          <div class="adm-note">Sacola VX Case Grande, consumo de 0,3 por venda, com 486 vendas nos últimos ${configCache.dias_analisados} dias:</div>
+          <div class="adm-ex" id="admExemplo"></div>
+        </section>
+      </aside>
+    </div>`;
+  renderListaAdmin();
+  renderExemploAdmin();
+}
+function renderExemploAdmin(){
+  const box = $('admExemplo'); if(!box) return;
+  const p = { ratio_por_venda: 0.3, tamanho_lote: 25, nome_lote: 'lote' };
+  const r = calcularLinha(p, 0, 486);
+  const lotes = Math.ceil(r.qtdSugerida / p.tamanho_lote);
+  box.innerHTML = `
+    <div><span>Consumo estimado</span><b>${Math.round(r.consumoEstimado)} sacolas</b></div>
+    <div><span>Média por dia</span><b>${fmtNum(r.mediaDia.toFixed(1))}</b></div>
+    <div><span>Cobertura com margem</span><b>${Math.round(r.coberturaDesejada)}</b></div>
+    <div><span>Envio sugerido</span><b style="color:var(--link)">${r.qtdSugerida} · ${lotes} ${lotes>1?'lotes':'lote'}</b></div>`;
+}
+function renderListaAdmin(){
+  const tb = $('admLista'); if(!tb) return;
+  const k = $('admKpiProd'); if(k) k.textContent = produtosCache.length;
+  $('sumProd').textContent = produtosCache.length;
+  const q = (_admBusca || '').trim().toLowerCase();
+  const lista = produtosCache.filter(p => !q || (String(p.codigo) + ' ' + p.produto).toLowerCase().includes(q));
+  if(!lista.length){
+    tb.innerHTML = `<tr><td colspan="6" class="empty-msg" style="height:auto;padding:22px;">${produtosCache.length ? 'Nenhum produto encontrado nessa busca.' : 'Nenhum produto cadastrado ainda.'}</td></tr>`;
+    return;
+  }
+  tb.innerHTML = lista.map(p => `<tr>
+      <td class="cod">${escH(p.codigo)}</td>
+      <td class="l nm">${escH(p.produto)}</td>
+      <td><span class="adm-chip">${fmtNum(p.ratio_por_venda)} por venda</span></td>
+      <td>${p.tamanho_lote ? fmtNum(p.tamanho_lote) + ' unidades' : '—'}</td>
+      <td>${p.tamanho_lote ? escH(p.nome_lote || 'lote') : '—'}</td>
+      <td><div class="adm-ac">
+        <button type="button" class="adm-b" data-cod="${escH(p.codigo)}" onclick="editarProdutoConsumivel(this.dataset.cod)">Editar</button>
+        <button type="button" class="adm-b del" data-cod="${escH(p.codigo)}" onclick="delProdutoConsumivel(this.dataset.cod)">Remover</button>
+      </div></td></tr>`).join('');
+}
+function limparFormProduto(){
+  ['novoProdCod','novoProdNome','novoProdRatio','novoProdLote','novoProdNomeLote'].forEach(id => { const e = $(id); if(e) e.value = ''; });
+  const c = $('novoProdCod'); if(c) c.readOnly = false;
+  _admEdit = null;
+  $('admFormTitulo').textContent = 'Novo produto';
+  $('admFormSub').textContent = 'Preencha os dados e clique em adicionar.';
+  $('admBtnAdd').textContent = 'Adicionar produto';
+  $('admBtnCancel').style.display = 'none';
+}
+function editarProdutoConsumivel(codigo){
+  const p = produtosCache.find(x => String(x.codigo) === String(codigo)); if(!p) return;
+  _admEdit = p;
+  $('novoProdCod').value = p.codigo; $('novoProdCod').readOnly = true;
+  $('novoProdNome').value = p.produto;
+  $('novoProdRatio').value = p.ratio_por_venda;
+  $('novoProdLote').value = p.tamanho_lote || '';
+  $('novoProdNomeLote').value = p.tamanho_lote ? (p.nome_lote || '') : '';
+  $('admFormTitulo').textContent = 'Editar produto';
+  $('admFormSub').textContent = 'O código não muda. Ajuste os demais dados e salve.';
+  $('admBtnAdd').textContent = 'Salvar alterações';
+  $('admBtnCancel').style.display = 'block';
+  $('novoProdNome').focus();
+}
+async function recarregarProdutos(){
+  const { data } = await sb.from('consumiveis_produtos').select('*').order('ordem');
+  produtosCache = data || [];
+  renderListaAdmin(); renderLinhasEnvio();
+}
+async function addProdutoConsumivel(){
+  const codigo = $('novoProdCod').value.trim();
+  const produto = $('novoProdNome').value.trim();
+  const ratio = parseFloat(String($('novoProdRatio').value).replace(',', '.')) || 1;
+  const tamanho_lote = parseFloat(String($('novoProdLote').value).replace(',', '.')) || null;
+  const nome_lote = $('novoProdNomeLote').value.trim() || 'lote';
+  if(!codigo || !produto){ alert('Preencha o código e o nome do produto.'); return; }
+  const ordem = _admEdit ? (_admEdit.ordem ?? produtosCache.length + 1) : produtosCache.length + 1;
+  const { error } = await sb.from('consumiveis_produtos').upsert({ codigo, produto, ratio_por_venda: ratio, tamanho_lote, nome_lote, ordem });
+  if(error){ alert('Não foi possível salvar o produto. Tente novamente.'); console.error(error); return; }
+  limparFormProduto();
+  await recarregarProdutos();
+}
+async function delProdutoConsumivel(codigo){
+  const p = produtosCache.find(x => String(x.codigo) === String(codigo));
+  if(!confirm('Remover "' + (p ? p.produto : codigo) + '" da lista de produtos?')) return;
+  const { error } = await sb.from('consumiveis_produtos').delete().eq('codigo', codigo);
+  if(error){ alert('Não foi possível remover. Tente novamente.'); console.error(error); return; }
+  if(_admEdit && String(_admEdit.codigo) === String(codigo)) limparFormProduto();
+  delete manual[codigo];
+  await recarregarProdutos();
+}
+
+/* ================= PONTOS DE VENDA (filial -> destino) ================= */
+let _ptBusca = '';
+function renderPontos(){
+  $('secPontos').innerHTML = `
+    <h2 class="adm-title">Pontos de venda</h2>
+    <div class="adm-sub" style="margin:4px 0 16px">Lista usada no campo Filial: digitou a filial, o destino aparece; apagou, some. Para cadastrar ou atualizar, cole abaixo uma linha por ponto no formato <b>filial [tab] destino</b> (dá para copiar direto de duas colunas do Excel). Filiais que já existem têm o nome atualizado; nada é apagado.</div>
+    <div class="adm-cols">
+      <section class="adm-main">
+        <div class="adm-bar">
+          <h2 class="adm-h2">Pontos cadastrados</h2>
+          <label class="adm-busca"><input type="search" id="ptBusca" placeholder="Buscar por filial ou nome" aria-label="Buscar ponto de venda"></label>
+        </div>
+        <div class="adm-tw" style="max-height:420px;overflow-y:auto"><table class="adm-tb">
+          <thead><tr><th style="width:14%">Filial</th><th class="l">Destino</th></tr></thead>
+          <tbody id="ptLista"></tbody>
+        </table></div>
+      </section>
+      <aside class="adm-side"><section class="adm-box adm-form">
+        <h2 class="adm-h2">Importar pontos</h2>
+        <textarea id="ptTxt" rows="8" placeholder="486&#9;VITÓRIA LOJA 410/411&#10;459&#9;BELÉM ..."></textarea>
+        <button type="button" class="adm-add" id="ptImp" onclick="importarPontos()">Importar</button>
+        <div class="adm-note" id="ptRes"></div>
+      </section></aside>
+    </div>`;
+  let t; $('ptBusca').oninput = e => { clearTimeout(t); t = setTimeout(() => { _ptBusca = e.target.value; renderListaPontos(); }, 200); };
+  renderListaPontos();
+}
+function renderListaPontos(){
+  const tb = $('ptLista'); if(!tb) return;
+  $('sumPontos').textContent = destinosCache.length;
+  const q = normT(_ptBusca);
+  const lista = destinosCache.filter(d => !q || normT(d.filial + ' ' + d.nome).includes(q)).slice(0, 200);
+  tb.innerHTML = lista.length ? lista.map(d => `<tr><td class="cod">${escH(d.filial)}</td><td class="l nm">${escH(d.nome)}</td></tr>`).join('') : `<tr><td colspan="2" class="empty-msg" style="height:auto;padding:22px;">${destinosCache.length ? 'Nada encontrado.' : 'Nenhum ponto cadastrado ainda. Cole a lista ao lado e importe.'}</td></tr>`;
+}
+async function importarPontos(){
+  const txt = $('ptTxt').value, res = $('ptRes');
+  const mapa = {};
+  txt.split(/\r?\n/).forEach(l => {
+    const m = l.trim().match(/^(\d{1,6})[\t;,|\s]+(.+)$/);
+    if(m) mapa[m[1]] = { filial: m[1], nome: m[2].replace(/\s+/g, ' ').trim().slice(0, 120), atualizado_em: new Date().toISOString() };
+  });
+  const lista = Object.values(mapa);
+  if(!lista.length){ toast('Não achei linhas no formato "filial destino".', 'er'); return; }
+  const bt = $('ptImp'); bt.disabled = true;
+  try{
+    for(let i = 0; i < lista.length; i += 500){
+      res.textContent = 'Gravando ' + Math.min(i + 500, lista.length) + ' de ' + lista.length + '…';
+      const { error } = await sb.from('consumiveis_destinos').upsert(lista.slice(i, i + 500), { onConflict: 'filial' });
+      if(error) throw error;
+    }
+    res.textContent = lista.length + ' pontos importados.';
+    $('ptTxt').value = '';
+    const { data } = await sb.from('consumiveis_destinos').select('filial,nome').order('nome').limit(5000);
+    destinosCache = (data || []).map(x => ({ filial: String(x.filial).trim(), nome: x.nome }));
+    renderListaPontos(); onFilial();
+    toast('Pontos importados.', 'ok');
+  }catch(e){ res.textContent = ''; toast('Importação falhou: ' + (e.message || e), 'er'); }
+  finally{ bt.disabled = false; }
+}
+
+/* ================= INIT ================= */
+async function init(){
+  // links antigos das lojas (?pdv=) não abrem mais a ferramenta
+  if(new URLSearchParams(window.location.search).get('pdv')){ $('bloq').style.display = 'block'; return; }
+  $('app').style.display = 'flex';
+  $('side').style.display = 'flex';
+  setTema(document.body.classList.contains('light'));
+  await carregarTudo();
+  renderEnvio();
+  renderHistoricoBase();
+  renderProdutos();
+  renderPontos();
+  carregarHistorico();
+  irPara((location.hash || '#envio').slice(1));
+}
+init();
+</script>
+</body>
+</html>
